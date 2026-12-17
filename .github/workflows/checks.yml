@@ -16,3 +16,13 @@ jobs:
       - run: python -m tiny_gpt.train
       - run: python -m airline_reviews.evaluate
       - run: python -m booking_sql.report
+  public-data-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m triage.run --check

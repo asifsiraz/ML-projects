@@ -1,10 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="960" height="232"><rect width="960" height="232" fill="#10233b" rx="14"/><path d="M480 24V208" stroke="#49617b"/><g font-family="Arial,sans-serif" fill="#f4f7ff">
-<text x="24" y="40" font-size="22" font-weight="bold">Sentiment classification</text><text x="24" y="65" font-size="13" letter-spacing="1.5" fill="#aec4dc">MACRO F1  /  FIVE FOLDS</text>
-<text x="505" y="40" font-size="22" font-weight="bold">Net ticket sales</text><text x="505" y="65" font-size="13" letter-spacing="1.5" fill="#aec4dc">INR  /  Q1 2026</text>
-<text x="24" y="105" font-size="16">Majority</text><rect x="159" y="90" width="96.6" height="17" rx="3" fill="#58d6be"/><text x="265.6" y="105" font-size="16">0.333</text>
-<text x="505" y="105" font-size="16">Jan</text><rect x="552" y="90" width="157.1" height="17" rx="3" fill="#87bbff"/><text x="719.1" y="105" font-size="16">11,000  /  3 buyers</text>
-<text x="24" y="148" font-size="16">Word SVM</text><rect x="159" y="133" width="130.2" height="17" rx="3" fill="#58d6be"/><text x="299.2" y="148" font-size="16">0.449</text>
-<text x="505" y="148" font-size="16">Feb</text><rect x="552" y="133" width="188.6" height="17" rx="3" fill="#87bbff"/><text x="750.6" y="148" font-size="16">13,200  /  2 buyers</text>
-<text x="24" y="191" font-size="16">Character SVM</text><rect x="159" y="176" width="209.7" height="17" rx="3" fill="#58d6be"/><text x="378.7" y="191" font-size="16">0.723</text>
-<text x="505" y="191" font-size="16">Mar</text><rect x="552" y="176" width="224.3" height="17" rx="3" fill="#87bbff"/><text x="786.3" y="191" font-size="16">15,700  /  4 buyers</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 308" width="960" height="308" role="img" aria-labelledby="title desc">
+<title id="title">How many reviews surfaced negative feedback?</title>
+<desc id="desc">Out of 800 messages opened, arrival order surfaced 493 negatives and the support vector machine surfaced 774. Of all 2572 negatives, 1798 were missed by the model.</desc>
+<rect width="960" height="308" rx="14" fill="#102439"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f3f8ff">
+<text x="30" y="40" font-size="22" font-weight="bold">Negative posts found in 800 reviews</text>
+<text x="930" y="39" font-size="14" text-anchor="end" fill="#b8cbe1">23–24 FEB 2015  /  36 HOURLY BATCHES</text>
+<g font-size="17">
+<text x="30" y="97">Arrival order</text>
+<text x="30" y="152">SVM ranking</text>
+<rect x="175" y="74" width="600" height="32" rx="5" fill="#2e465e"/>
+<rect x="175" y="129" width="600" height="32" rx="5" fill="#2e465e"/>
+<rect x="175" y="74" width="369.75" height="32" rx="5" fill="#96baf9"/>
+<rect x="175" y="129" width="580.5" height="32" rx="5" fill="#55dcc1"/>
+<text x="927" y="97" text-anchor="end">493  (61.6%)</text>
+<text x="927" y="152" text-anchor="end" fill="#55dcc1" font-weight="bold">774  (96.8%)</text>
+</g>
+<path d="M30 191H930" stroke="#3e586f"/>
+<g font-size="27" font-weight="bold"><text x="30" y="237" fill="#55dcc1">+281</text><text x="354" y="237">30.1%</text><text x="665" y="237">1,798</text></g>
+<g font-size="16" fill="#cedbea"><text x="30" y="268">additional negatives found</text><text x="354" y="268">of all negatives surfaced</text><text x="665" y="268">negatives still unseen</text></g>
 </g></svg>
