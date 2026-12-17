@@ -19,7 +19,9 @@ def norm_grad(g, z, inv):
 
 class Decoder:
     def __init__(self, vocab, context=24, width=32, heads=4, seed=7):
-        if width % heads or context < 1:
+        if any(type(n) is not int or n < 1 for n in (width, context, heads, vocab)):
+            raise ValueError("Model dimensions must be positive integers")
+        if width % heads:
             raise ValueError("Use positive context and equal head widths")
         self.context, self.heads = context, heads
         rng = np.random.default_rng(seed)
@@ -30,6 +32,18 @@ class Decoder:
         self.p = {k: rng.normal(0, width**-0.5, shape) for k, shape in shapes.items()}
 
     def forward(self, ids, targets=None):
+        def checked(values):
+            arr = np.asarray(values)
+            if (arr.ndim != 1 or arr.dtype.kind not in "iu" or
+                    np.any(arr < 0) or np.any(arr >= len(self.p["token"]))):
+                raise ValueError("Expected a vector of valid token IDs")
+            return arr
+
+        ids = checked(ids)
+        if targets is not None:
+            targets = checked(targets)
+            if targets.shape != ids.shape:
+                raise ValueError("Supply one target per input")
         p, t, h = self.p, len(ids), self.heads
         if not 1 <= t <= self.context:
             raise ValueError("Input length outside context")

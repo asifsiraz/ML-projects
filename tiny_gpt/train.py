@@ -46,4 +46,7 @@ def run(steps=600):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--steps", type=int, default=600)
-    run(parser.parse_args().steps)
+    steps = parser.parse_args().steps
+    if steps < 0:
+        parser.error("Steps must be nonnegative")
+    run(steps)

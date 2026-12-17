@@ -1,0 +1,37 @@
+Five-fold out-of-fold predictions
+Majority baseline macro F1: 0.333
+Word SVM macro F1: 0.449
+Character SVM macro F1: 0.723
+
+Character SVM
+              precision    recall  f1-score   support
+
+    negative       0.76      0.65      0.70        20
+    positive       0.70      0.80      0.74        20
+
+    accuracy                           0.72        40
+   macro avg       0.73      0.73      0.72        40
+weighted avg       0.73      0.72      0.72        40
+
+Confusion matrix (actual rows, predicted columns): ['negative', 'positive']
+[[13  7]
+ [ 4 16]]
+
+Theme mentions across 40 unique reviews by input label
+crew: negative=6, positive=6
+baggage: negative=6, positive=6
+delays: negative=5, positive=6
+food: negative=5, positive=5
+
+Held-out errors (unique review index, actual -> predicted)
+3: positive -> negative
+8: positive -> negative
+9: positive -> negative
+10: positive -> negative
+22: negative -> positive
+23: negative -> positive
+26: negative -> positive
+28: negative -> positive
+32: negative -> positive
+34: negative -> positive
+39: negative -> positive

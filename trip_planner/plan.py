@@ -1,6 +1,7 @@
 """Constrained itinerary planning with optional local model ranking."""
 import argparse
 import json
+from http.client import HTTPException
 from itertools import combinations
 from urllib.request import Request, urlopen
 
@@ -31,7 +32,7 @@ def rank_local(model, preference, options, weather):
 
 
 def plan(city, days, budget, weather="unknown", ranker=None):
-    options = CATALOG.get(city.lower())
+    options = CATALOG.get(city.strip().lower()) if isinstance(city, str) else None
     if not options or type(days) is not int or not 1 <= days <= len(options):
         raise ValueError("Choose Hyderabad or Goa and 1–4 days")
     if type(budget) is not int or budget < 0:
@@ -49,7 +50,7 @@ def plan(city, days, budget, weather="unknown", ranker=None):
                     or sorted(ids) != list(range(len(options)))):
                 raise ValueError("Expected a permutation of activity IDs")
             order, source = ids, "local model"
-        except (ValueError, OSError, TimeoutError):
+        except (ValueError, OSError, HTTPException):
             warnings.append("Model unavailable or invalid ranking. Used rules.")
 
     # Maximize filled days first, then choose the earliest feasible ranked subset.
